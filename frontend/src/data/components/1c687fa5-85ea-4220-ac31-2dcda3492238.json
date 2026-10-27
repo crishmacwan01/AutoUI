@@ -1,0 +1,11 @@
+{
+  "id": "1c687fa5-85ea-4220-ac31-2dcda3492238",
+  "name": "GenerateAScrollBar",
+  "description": "Created a sleek custom scrollbar container with smooth scrolling, styled track/thumb, and sample scrollable cards.",
+  "filename": "GenerateAScrollBar.tsx",
+  "code": "import React, { type FC } from \"react\";\nimport { Check } from \"lucide-react\";\n\nexport const GenerateAScrollBar: FC = () => {\n  const items = Array.from({ length: 12 }, (_, i) => `Demo item ${i + 1}`);\n\n  return (\n    <div className=\"relative w-full max-w-md h-80 bg-black/40 backdrop-blur-lg rounded-2xl border border-white/10 p-4 overflow-hidden\">\n      {/* Gradient accent border */}\n      <div className=\"absolute inset-0 rounded-2xl bg-gradient-to-br from-primary to-secondary opacity-30 pointer-events-none\" />\n      {/* Header */}\n      <h3 className=\"relative text-white text-sm font-medium mb-3\">\n        Activity Feed\n      </h3>\n      {/* Scrollable content */}\n      <div\n        className={`\n          relative h-full\n          overflow-y-auto pr-2\n          scrollbar-thin\n          scrollbar-thumb-rounded\n          scrollbar-thumb-primary/70\n          scrollbar-track-bg-black/30\n        `}\n      >\n        {items.map((label, idx) => (\n          <div\n            key={idx}\n            className={`\n              flex items-center gap-3\n              p-2 rounded-xl\n              hover:bg-white/5\n              transition-all\n              hover:scale-[1.02]\n              active:scale-[0.98]\n              mb-2\n            `}\n          >\n            <Check size={16} className=\"text-primary flex-shrink-0\" />\n            <span className=\"text-xs text-foreground/80\">{label}</span>\n          </div>\n        ))}\n      </div>\n    </div>\n  );\n};\n\nexport default GenerateAScrollBar;",
+  "tags": [
+    "ai-generated",
+    "groq"
+  ]
+}
