@@ -119,9 +119,13 @@ export default function DashboardPage() {
           <motion.button 
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
-            className="flex items-center gap-2 bg-surface/50 border border-white/10 px-5 py-2.5 rounded-xl text-sm font-bold transition-all hover:bg-white/5 hover:border-white/20 whitespace-nowrap"
+            onClick={() => {
+              const event = new CustomEvent('open-git-agent', { detail: {} });
+              window.dispatchEvent(event);
+            }}
+            className="flex items-center gap-2 bg-surface/50 border border-white/10 px-5 py-2.5 rounded-xl text-sm font-bold transition-all hover:bg-white/5 hover:border-white/20 whitespace-nowrap cursor-pointer"
           >
-            <GitBranch size={18} />
+            <GitBranch size={18} className="text-indigo-400" />
             <span>Sync Git</span>
           </motion.button>
         </div>

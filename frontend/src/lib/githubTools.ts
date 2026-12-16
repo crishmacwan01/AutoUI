@@ -8,6 +8,36 @@ function getOctokit() {
   return new Octokit({ auth: token });
 }
 
+export function cleanRepoParams(rawOwner: string, rawRepo: string) {
+  let owner = (rawOwner || '').trim();
+  let repo = (rawRepo || '').trim();
+
+  if (repo.includes('github.com')) {
+    const match = repo.match(/github\.com\/([^/]+)\/([^/]+)/);
+    if (match) {
+      owner = match[1];
+      repo = match[2];
+    }
+  } else if (owner.includes('github.com')) {
+    const match = owner.match(/github\.com\/([^/]+)\/([^/]+)/);
+    if (match) {
+      owner = match[1];
+      repo = match[2];
+    }
+  } else if (owner.includes('/') && !repo) {
+    const parts = owner.split('/');
+    owner = parts[0];
+    repo = parts[1];
+  } else if (repo.includes('/')) {
+    const parts = repo.split('/');
+    owner = parts[0];
+    repo = parts[1];
+  }
+
+  repo = repo.replace(/\.git$/, '').replace(/\/$/, '');
+  return { owner, repo };
+}
+
 export const listRepoDirectoryTool = new DynamicStructuredTool({
   name: "list_repo_directory",
   description: "Lists the files and folders in a specific directory of a GitHub repository. Useful to understand the structure of the project.",
@@ -16,13 +46,14 @@ export const listRepoDirectoryTool = new DynamicStructuredTool({
     repo: z.string().describe("The name of the repository"),
     path: z.string().describe("The directory path to list (e.g., 'src/components' or '' for root)"),
   }),
-  func: async ({ owner, repo, path }) => {
+  func: async ({ owner: rawOwner, repo: rawRepo, path }) => {
     try {
+      const { owner, repo } = cleanRepoParams(rawOwner, rawRepo);
       const octokit = getOctokit();
       const response = await octokit.rest.repos.getContent({
         owner,
         repo,
-        path,
+        path: path.trim(),
       });
       if (Array.isArray(response.data)) {
         return JSON.stringify(response.data.map((item) => ({ name: item.name, type: item.type, path: item.path })));
@@ -42,13 +73,14 @@ export const readGithubFileTool = new DynamicStructuredTool({
     repo: z.string().describe("The name of the repository"),
     path: z.string().describe("The exact file path to read (e.g., 'src/app/layout.tsx')"),
   }),
-  func: async ({ owner, repo, path }) => {
+  func: async ({ owner: rawOwner, repo: rawRepo, path }) => {
     try {
+      const { owner, repo } = cleanRepoParams(rawOwner, rawRepo);
       const octokit = getOctokit();
       const response = await octokit.rest.repos.getContent({
         owner,
         repo,
-        path,
+        path: path.trim(),
       });
       if (!Array.isArray(response.data) && response.data.type === 'file' && 'content' in response.data) {
         const content = Buffer.from(response.data.content, 'base64').toString('utf-8');
@@ -73,8 +105,9 @@ export const createPullRequestTool = new DynamicStructuredTool({
     prTitle: z.string().describe("The title of the Pull Request"),
     prBody: z.string().describe("The description body of the Pull Request"),
   }),
-  func: async ({ owner, repo, filePath, fileContent, commitMessage, prTitle, prBody }) => {
+  func: async ({ owner: rawOwner, repo: rawRepo, filePath, fileContent, commitMessage, prTitle, prBody }) => {
     try {
+      const { owner, repo } = cleanRepoParams(rawOwner, rawRepo);
       const octokit = getOctokit();
       
       const repoInfo = await octokit.rest.repos.get({ owner, repo });

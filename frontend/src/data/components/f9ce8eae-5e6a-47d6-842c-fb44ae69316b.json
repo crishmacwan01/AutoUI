@@ -1,0 +1,11 @@
+{
+  "id": "f9ce8eae-5e6a-47d6-842c-fb44ae69316b",
+  "name": "GenerateAInteractivewButton",
+  "description": "Created interactive button component with hover animations and modern glassmorphic accents.",
+  "filename": "GenerateAInteractivewButton.tsx",
+  "code": "import React from \"react\";\nimport { Sparkles } from \"lucide-react\";\n\nexport const GenerateAInteractivewButton: React.FC = () => {\n  return (\n    <button\n      type=\"button\"\n      aria-label=\"Launch Magic\"\n      className=\"relative inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-white/10 bg-black/40 backdrop-blur-md hover:bg-white/5 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4f46e5]\"\n    >\n      {/* Gradient accent overlay */}\n      <span className=\"absolute inset-0 rounded-xl bg-gradient-to-br from-[#4f46e5] to-[#7c03d3] opacity-30 pointer-events-none\" />\n      {/* Icon */}\n      <Sparkles className=\"relative w-5 h-5 text-[#4f46e5]\" />\n      {/* Label */}\n      <span className=\"relative text-sm font-medium text-white\">Launch Magic</span>\n    </button>\n  );\n};",
+  "tags": [
+    "ai-generated",
+    "groq"
+  ]
+}
